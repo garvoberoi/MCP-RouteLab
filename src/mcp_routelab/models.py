@@ -22,3 +22,11 @@ class ToolRecord(BaseModel):
         spoken_name = self.name.replace("-", " ").replace("_", " ")
         parts = [self.server, spoken_name, self.description, *self.parameters]
         return " ".join(part for part in parts if part)
+
+
+class SearchHit(BaseModel):
+    """One ranked result from a retriever."""
+
+    tool_id: str
+    score: float
+    rank: int = Field(ge=1, description="1-based position, best first.")
