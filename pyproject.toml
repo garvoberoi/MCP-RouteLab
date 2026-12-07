@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+embeddings = ["sentence-transformers>=6,<7"]
 dev = ["pytest", "ruff"]
 
 [tool.setuptools.packages.find]

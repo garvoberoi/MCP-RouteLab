@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     default_top_k: int = Field(default=5, ge=1, le=50)
     catalog_path: Path = Path("data/raw/mcp_tools_with_embedding.json")
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 @lru_cache

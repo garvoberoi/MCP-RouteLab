@@ -7,3 +7,7 @@ class RoutelabError(Exception):
 
 class CatalogError(RoutelabError):
     """The tool catalog is missing, unreadable or malformed."""
+
+
+class MissingDependencyError(RoutelabError):
+    """An optional dependency needed for the requested feature is not installed."""
