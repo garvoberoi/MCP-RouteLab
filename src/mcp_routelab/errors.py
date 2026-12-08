@@ -11,3 +11,7 @@ class CatalogError(RoutelabError):
 
 class MissingDependencyError(RoutelabError):
     """An optional dependency needed for the requested feature is not installed."""
+
+
+class DatasetError(RoutelabError):
+    """An evaluation dataset file is missing or malformed."""

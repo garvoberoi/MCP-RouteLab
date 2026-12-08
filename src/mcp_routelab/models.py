@@ -1,5 +1,7 @@
 """Domain models shared by the catalog, retrieval and gateway layers."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -30,3 +32,16 @@ class SearchHit(BaseModel):
     tool_id: str
     score: float
     rank: int = Field(ge=1, description="1-based position, best first.")
+
+
+QueryStyle = Literal["precise", "casual", "vague"]
+
+
+class EvalQuery(BaseModel):
+    """One evaluation question and the tools that count as correct answers."""
+
+    query_id: str
+    query: str
+    style: QueryStyle
+    relevant_tool_ids: list[str] = Field(min_length=1)
+    source: Literal["generated", "gold"] = "generated"
