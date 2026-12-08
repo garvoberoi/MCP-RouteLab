@@ -35,3 +35,10 @@ def read_queries(path: Path) -> list[EvalQuery]:
             except ValidationError as exc:
                 raise DatasetError(f"Invalid query on line {line_number} of {path}") from exc
     return queries
+
+
+def append_query(path: Path, query: EvalQuery) -> None:
+    """Append one query to a JSONL file, creating it if needed."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(query.model_dump_json() + "\n")
