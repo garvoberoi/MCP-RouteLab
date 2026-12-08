@@ -18,6 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 embeddings = ["sentence-transformers>=6,<7"]
 dev = ["pytest", "ruff"]
+datagen = ["google-genai>=3,<4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

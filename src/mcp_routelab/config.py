@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     default_top_k: int = Field(default=5, ge=1, le=50)
     catalog_path: Path = Path("data/raw/mcp_tools_with_embedding.json")
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    google_api_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("GOOGLE_API_KEY", "ROUTELAB_GOOGLE_API_KEY"),
+    )
+    generator_model: str = "gemini-3.5-flash-lite"
 
 
 @lru_cache

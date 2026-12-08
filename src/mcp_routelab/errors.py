@@ -15,3 +15,7 @@ class MissingDependencyError(RoutelabError):
 
 class DatasetError(RoutelabError):
     """An evaluation dataset file is missing or malformed."""
+
+
+class GenerationError(RoutelabError):
+    """The question generator failed to produce a usable result."""
