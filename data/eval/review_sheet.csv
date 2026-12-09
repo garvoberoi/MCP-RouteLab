@@ -1,0 +1,41 @@
+query_id,style,query,target_tool,target_description,verdict,note
+g0197,vague,Can you check the current market sentiment to see if people are feeling greedy or fearful right now?,crypto-feargreed-mcp::get_current_fng_tool,Retrieves the latest Fear & Greed Index value and classification.,y,
+g0215,vague,Could you help me find out which app is tied to this secret API credential I found?,Raygun::get_application_by_api_key,Get application details by API key,y,
+g0020,vague,What events or live updates can I subscribe to in this GraphQL schema?,GraphQL Schema::list-subscription-fields,Lists all available root-level fields for GraphQL subscriptions (if present in schema),y,
+g0132,precise,Can you run a Prometheus range query to check the CPU usage trend for my server from 2 PM to 4 PM yesterday using a one-minute step?,Prometheus::execute_range_query,"Execute a PromQL range query with start time, end time, and step interval",y,
+g0261,precise,Can you wipe out those outdated temperature readings from the sensors in room four?,Memory::delete_observations,Remove specific observations from entities.,n,"The tool removes specific observations, but the request identifies them only indirectly by room and temperature; no lookup/search capability is described."
+g0248,vague,Can you show me the expected parameters and response format for the user profile URL?,OpenAPI Schema::get-endpoint,Gets detailed information about a specific endpoint including parameters and responses,y,
+g0207,precise,"Please draw a box at coordinates 10, 20 with a width of 100 and height of 50.",Talk To Figma::create_rectangle,"Create a new rectangle with position, size, and optional name",y,
+g0155,vague,Can you show me the basic info and background data for my company?,Xero::list-organisation-details,Retrieve details about an organisation,y,
+g0244,casual,what time is it right now in tokyo?,Time::get_current_time,Get current time in a specific timezone or system timezone.,y,
+g0183,precise,Can you show me all the reporting boards currently set up in our project?,Lightdash::list_dashboards,List all dashboards in a project,y,
+g0298,casual,can you show me all my saved hyperbrowser profiles,Hyperbrowser::list_profiles,Lists existing persistent Hyperbrowser profiles,y,
+g0111,precise,Can you convert the documentation pages of this developer website into a clean text format that is optimized for large language models?,Unstructured::invoke_firecrawl_llmtxt,Generates LLM-optimized text from crawled pages.,y,
+g0258,precise,Can you log three hours of work on the website redesign project starting from 9 AM this morning?,ClickUp::add_time_entry,Add manual time entry to a task,n,"The tool adds time to a task, while the request names only the project and does not identify a task."
+g0071,vague,Can you add a new person named Sarah to my phone book with the number 555-0192?,Phone MCP::create_contact,Creates a new contact with the given name and phone number using UI automation.,y,
+g0144,precise,Can you show me all the details and properties for the workspaces assigned to group G-8942?,SingleStore::workspaces_info,Retrieve details about the workspaces in a specific workspace group,y,
+g0048,precise,Can you please set up a new user profile for me in Drift?,Solana Agent Kit::createDriftUserAccount,Creates a new Drift user account.,y,
+g0128,vague,Can you generate the configuration scripts for the dashboards in my workspace?,Lightdash::get_charts_as_code,Get charts as code for a project,n,"The tool returns chart code; the request asks for dashboard configuration scripts, which is broader/different."
+g0272,vague,Can you show me the last picture I just captured and uploaded to Gyazo?,Gyazo::gyazo_latest_image,Fetch the most recent image from Gyazo,y,
+g0075,precise,Can you upload my recent local code changes up to GitHub?,Git::git_push,Pushes local commits to a remote repository (requires --write-access flag),y,
+g0158,vague,I need to move into the project documents folder to start working on the files there.,Terminal-Control::change_directory,Change the current working directory.,y,
+g0050,vague,Can you please kick Sarah out of the marketing team in Okta?,Okta::remove_user_from_group,Removes a user from a group in Okta.,y,
+g0037,casual,can you take this raw clip I shot and cut it down into a quick highlight reel for my socials?,Video Editor::generate-edit-from-single-video,Generates an edit from a single input video file based on specified criteria.,y,
+g0169,casual,can you pull up my profile info from edubase?,EduBase::edubase_get_user,Retrieves user information from the EduBase platform.,y,
+g0241,casual,can you take this youtube video link and turn it into text notes for me,Markdownify::youtube-to-markdown,Convert YouTube videos to Markdown,y,
+g0286,casual,"Hey, can you show me all the places I can travel to right now?",Unstructured::list_destinations,Lists available destinations from the Unstructured API.,n,"The tool lists Unstructured API destinations, not places a person can travel to."
+g0051,precise,Can you show me all the different roles currently established within our organization?,Holaspirit::holaspirit_list_roles,List all roles in the organization,y,
+g0181,casual,Can you give me the terminal command to add the Starwind UI button component to my project?,Starwind UI::install_component,Generates installation commands for Starwind UI components,y,
+g0222,precise,Can you insert a new character object with specific custom properties into my current 3D environment scene?,Godot::add_node,Add nodes to existing scenes with customizable properties,y,
+g0161,vague,Can you help me find some popular open-source machine learning projects hosted on GitHub?,Exa::github_search,"Search GitHub repositories using Exa AI - performs real-time searches on GitHub.com to find relevant repositories, issues, and GitHub accounts.",y,
+g0104,vague,Can you filter the customer database to show only active accounts in California with a balance over five thousand?,Milvus::milvus_query,Query collection using filter expressions,y,
+g0282,precise,Can you download the file named profile_picture.png from my cloud storage bucket?,VolcEngine TOS::get_object,"Retrieves an object from volcengine TOS. In the GetObject request, specify the full key name for the object. General purpose buckets - Both the virtual-hosted-style requests and the path-style requests are supported",y,
+g0226,casual,Can you show me a few random items currently stored in my vector database collection?,Chroma::chroma_peek_collection,View a sample of documents in a collection,y,
+g0266,vague,How do I get a link to access that specific file in my environment?,Everything::getResourceReference,Returns a resource reference that can be used by MCP clients,n,A resource reference for MCP clients is not necessarily a user-accessible file link.
+g0133,casual,"Can you pull up a list of my LinkedIn contacts, just the recent ones from the past month?",HDW LinkedIn::get_linkedin_user_connections,Retrieve a list of LinkedIn user connections.,n,"The tool retrieves connections, but its description does not provide a date filter for the past month."
+g0031,casual,Can you help me log some metrics using line protocol format?,InfluxDB::write-data,Write time-series data in line protocol format,y,
+g0280,casual,Can you run a smart search on my sales dataset to find top trends?,Verodat::execute-ai-query,Execute AI-powered queries on datasets,y,
+g0007,casual,can you find the notes where I mentioned the budget for the Europe trip,Contentful-mcp::search_entries,Search for entries using query parameters,y,
+g0047,vague,Can you show me all the traffic paths configured for my control plane?,Kong Konnect::List Routes,List all routes associated with a control plane.,y,
+g0204,precise,Can you fetch the complete details and itinerary for route ID 45892?,Strava::get-route,Fetches detailed information for a specific route using its ID.,y,
+g0000,precise,Could you give me all the technical specifications for the latest Claude 3.5 Sonnet release?,Replicate::get_model,Get details about a specific model,n,The tool retrieves details for a specific Replicate model; it does not establish the latest Claude release or provide its release specifications.
