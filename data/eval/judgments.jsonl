@@ -1,0 +1,300 @@
+{"query_id":"g0000","verdict":"y","reason":"The tool retrieves model details, which aligns with the user's request to get technical specifications for a specific model."}
+{"query_id":"g0001","verdict":"unsure","reason":"The request asks to delete an empty container, which could refer to various cloud services or container types, making it too ambiguous without specifying Azure resource groups."}
+{"query_id":"g0002","verdict":"y","reason":"The tool searches for places that are currently open, which directly addresses the user's request for a late night snack right now."}
+{"query_id":"g0003","verdict":"y","reason":"The tool launches the Godot editor for a specific project, which directly matches the user's request to open their platformer project in Godot."}
+{"query_id":"g0004","verdict":"y","reason":"The tool directly matches the request to download PGN files for chess games from a specific month."}
+{"query_id":"g0005","verdict":"unsure","reason":"The tool manages calendars broadly and lacks explicit instructions or inputs to query specific free times on a given day."}
+{"query_id":"g0006","verdict":"y","reason":"The tool lists executions for a workflow, which directly matches the user's request to see past runs for a specific workflow."}
+{"query_id":"g0007","verdict":"unsure","reason":"The tool searches for generic Contentful entries rather than personal notes, making it unclear if the user's specific note-taking service is supported."}
+{"query_id":"g0008","verdict":"y","reason":"The DevRev search tool can be used to locate documented API changes within the workspace."}
+{"query_id":"g0009","verdict":"y","reason":"The tool is designed to get statistics, including numerical breakdown and record count, for a specific dataset split."}
+{"query_id":"g0010","verdict":"y","reason":"The tool retrieves messages from a specific dialog, which directly matches the user's request to pull up messages from a chat."}
+{"query_id":"g0011","verdict":"y","reason":"The tool retrieves the content of a specific document, which matches the user request to see what is written inside a project doc in monday."}
+{"query_id":"g0012","verdict":"y","reason":"The get_workflow_run tool matches the request to check the status and details of a specific workflow run ID for a GitHub repository."}
+{"query_id":"g0013","verdict":"y","reason":"The tool directly retrieves historical values for the CoinMarketCap 100 Index, which matches the user's request."}
+{"query_id":"g0014","verdict":"y","reason":"The tool retrieves the full chart of accounts, which corresponds to the complete list of financial categories and ledger codes in accounting software like Xero."}
+{"query_id":"g0015","verdict":"y","reason":"The tool generates a signed upload URL for an installable artifact on Bitrise for a connected app as requested."}
+{"query_id":"g0016","verdict":"y","reason":"The tool creates a new DAG run, which matches the user request to trigger a new execution for a workflow."}
+{"query_id":"g0017","verdict":"y","reason":"The tool allows creating or updating a Kubernetes resource via a YAML or JSON representation, which directly addresses deploying a new configuration file into the cluster."}
+{"query_id":"g0018","verdict":"y","reason":"The tool's description and name directly match the user's request to update UID references by resaving resource files in a Godot 4.4 project."}
+{"query_id":"g0019","verdict":"y","reason":"The tool is specialized for searching academic papers and research content, which directly matches the user's request for recent academic studies on quantum computing."}
+{"query_id":"g0020","verdict":"y","reason":"The tool lists all available root-level fields for GraphQL subscriptions, which directly addresses the user's question about what events or live updates they can subscribe to in the schema."}
+{"query_id":"g0021","verdict":"y","reason":"The tool retrieves the latest spot trading pairs on decentralized exchanges, which directly matches the user request."}
+{"query_id":"g0022","verdict":"y","reason":"The tool executes a trade using a delegated Drift vault, which matches the user's request to swap USDC for SOL on Drift."}
+{"query_id":"g0023","verdict":"y","reason":"The tool specifically retrieves the query plan for a SQL query, which directly matches the user's request to see how the database engine plans to execute a SQL statement."}
+{"query_id":"g0024","verdict":"y","reason":"The solve_model tool takes a timeout parameter which directly matches the user's request to set a strict time limit on the computation model."}
+{"query_id":"g0025","verdict":"unsure","reason":"The tool updates a generic record in a database collection, but it is unclear if the user's customer database requires specific parameters or services not mentioned in the request."}
+{"query_id":"g0026","verdict":"y","reason":"The tool retrieves execution details for a specific workflow run ID, which directly addresses the user's request to check why the workflow run failed."}
+{"query_id":"g0027","verdict":"y","reason":"The find_channel tool in Discord is designed to locate a channel ID using its name, which directly matches the user's request to find the ID of a chat room using its title."}
+{"query_id":"g0028","verdict":"y","reason":"The tool retrieves a single Linear issue by its ID, which directly matches the user's request to pull up details for issue PROJ-142."}
+{"query_id":"g0029","verdict":"y","reason":"The tool voltrWithdrawStrategy directly matches the user's request to withdraw funds from a specific strategy in a Voltr vault."}
+{"query_id":"g0030","verdict":"y","reason":"The tool checks whether an Ethereum address is a smart contract, which directly answers the user's request."}
+{"query_id":"g0031","verdict":"y","reason":"The tool specifically writes time-series data using the line protocol format, which directly matches the user's request to log metrics."}
+{"query_id":"g0032","verdict":"unsure","reason":"The request asks for chat history analysis generally, but the tool is specifically designed for the game Dota 2 via OpenDota."}
+{"query_id":"g0033","verdict":"unsure","reason":"The tool retrieves payments for invoices, but the request asks for both transactions and payment records across recent invoices, which may imply broader data than just payment records."}
+{"query_id":"g0034","verdict":"y","reason":"The Todoist tool for marking tasks as complete using natural language search directly addresses the user's request to check off a groceries task."}
+{"query_id":"g0035","verdict":"y","reason":"The Gitee list_repo_pulls tool lists pull requests, which correspond to code contributions waiting for review in a repository."}
+{"query_id":"g0036","verdict":"y","reason":"The tool manages database backups and schedules, which directly addresses the user's request to check the database snapshot schedule."}
+{"query_id":"g0037","verdict":"y","reason":"The tool generates an edit from a single input video file, which directly matches the user request to cut down a raw clip into a highlight reel."}
+{"query_id":"g0038","verdict":"y","reason":"The firecrawl_deep_research tool is well-suited for conducting comprehensive web research and summarizing recent developments on quantum computing."}
+{"query_id":"g0039","verdict":"y","reason":"The Graphlit tool for ingesting web pages directly matches the user's request to import an online article into their knowledge base."}
+{"query_id":"g0040","verdict":"y","reason":"The tool updateSubscription in Stripe correctly handles the user's request to change their plan and add more items."}
+{"query_id":"g0041","verdict":"y","reason":"The tool queries cost data using natural language, which matches the user's request for cloud infrastructure spending."}
+{"query_id":"g0042","verdict":"y","reason":"The tool retrieves the balance sheet report, which directly fulfills the user's request for the latest balance sheet."}
+{"query_id":"g0043","verdict":"y","reason":"The tool deletes a user from a specified realm, which directly matches the user's request to remove a user from their production realm."}
+{"query_id":"g0044","verdict":"y","reason":"The tool sends a control character to the active iTerm terminal, which can be used to cancel the currently running process (such as sending Ctrl+C)."}
+{"query_id":"g0045","verdict":"y","reason":"The tool lists all API paths and HTTP methods, which directly matches the user request for a breakdown of web service URLs and request types."}
+{"query_id":"g0046","verdict":"y","reason":"The tool stars a specific segment on Strava, which matches the user's request to bookmark their cycling stretch."}
+{"query_id":"g0047","verdict":"y","reason":"The tool lists all routes associated with a control plane, which directly answers the user's request for traffic paths configured for their control plane."}
+{"query_id":"g0048","verdict":"n","reason":"The request refers to the Drift conversational marketing platform, whereas the tool creates a user account on the Drift protocol in the Solana blockchain ecosystem."}
+{"query_id":"g0049","verdict":"y","reason":"The Shopify update-customer tool matches the request to change a customer's email address in the customer records."}
+{"query_id":"g0050","verdict":"y","reason":"The tool removes a user from a group in Okta, which directly matches the request to remove Sarah from the marketing team."}
+{"query_id":"g0051","verdict":"y","reason":"The tool lists all roles in the organization, which directly answers the user's request to show all established roles."}
+{"query_id":"g0052","verdict":"y","reason":"The PostgreSQL query tool can be used to execute a read-only SQL query that checks the database for the number of users who signed up last week."}
+{"query_id":"g0053","verdict":"y","reason":"The tool retrieves an existing task by its ID, which directly matches the user request to pull up details for task number 4589."}
+{"query_id":"g0054","verdict":"y","reason":"The Axiom queryApl tool can execute APL queries to search for HTTP 500 errors in the production dataset from the last hour."}
+{"query_id":"g0055","verdict":"y","reason":"The generate_sql tool is suitable for helping the user write a SQL query to retrieve specific records from their postgres database."}
+{"query_id":"g0056","verdict":"y","reason":"The tool converts spreadsheet files to Markdown format, which is standard for note-taking applications and allows direct pasting as a table."}
+{"query_id":"g0057","verdict":"y","reason":"The tool retrieves scopes and collections from a specified bucket, which directly matches the user request for scopes and collections in their data bucket."}
+{"query_id":"g0058","verdict":"y","reason":"The git_diff_unstaged tool correctly matches the user's request to check edits in the local repo that have not been staged yet."}
+{"query_id":"g0059","verdict":"y","reason":"The tool retrieves the latest cryptocurrency posts, which aligns with finding the newest discussions about Bitcoin."}
+{"query_id":"g0060","verdict":"y","reason":"The tool retrieves relevant information from a specified collection and database, which correctly matches searching through a stored collection of support tickets."}
+{"query_id":"g0061","verdict":"y","reason":"The tool convert_time is designed to convert time between timezones, which directly answers the user's request to find the time in Tokyo given a time in New York."}
+{"query_id":"g0062","verdict":"y","reason":"The tool retrieves an item from a DynamoDB table, which directly matches the request to fetch a specific user profile record from an AWS NoSQL database."}
+{"query_id":"g0063","verdict":"y","reason":"The open_document tool takes a file path and language ID to open a file for analysis, which directly fulfills the user request."}
+{"query_id":"g0064","verdict":"y","reason":"The Graphlit Query Contents tool is appropriate for searching internal documents and the knowledge base to answer questions about password reset procedures."}
+{"query_id":"g0065","verdict":"y","reason":"The AppBuilderClient tool from Baidu AI Search matches the request to create a new chat conversation on Baidu Smart Cloud Qianfan AppBuilder."}
+{"query_id":"g0066","verdict":"y","reason":"The tool retrieves comment history for a work item, which matches the request to show discussions and feedback left on work item 4058."}
+{"query_id":"g0067","verdict":"unsure","reason":"The tool reads notes by title or permalink, but the request asks for meeting notes from yesterday without providing a specific title."}
+{"query_id":"g0068","verdict":"y","reason":"The tool manages a personal knowledge graph to store and retrieve entities and relationships across sessions, which matches the user's need to keep track of people, projects, and connections."}
+{"query_id":"g0069","verdict":"y","reason":"The tool fetches image content and metadata from Gyazo, which directly matches the user's request to grab the picture and details from a Gyazo link."}
+{"query_id":"g0070","verdict":"y","reason":"The tool is designed to create new database indexes for performance optimization, which directly matches the user's request to speed up slow database queries."}
+{"query_id":"g0071","verdict":"y","reason":"The tool matches the user's request to create a new contact with a name and phone number in a phone book."}
+{"query_id":"g0072","verdict":"y","reason":"The Graphlit Box tool is designed to ingest files from Box, which matches the user request to import documents from their Box cloud storage."}
+{"query_id":"g0073","verdict":"y","reason":"The tool lists all meetings in the organization, which fulfills the user's request to pull up a list of upcoming team meetings."}
+{"query_id":"g0074","verdict":"y","reason":"The tool analyzes a Tinybird Pipe Endpoint query using ClickHouse explain to check indexes and sorting keys, which directly matches the user's optimization request."}
+{"query_id":"g0075","verdict":"y","reason":"The tool git_push is designed to upload local code changes to a remote repository like GitHub."}
+{"query_id":"g0076","verdict":"y","reason":"The tool successfully uploads a file from a local filesystem path to Box, which matches the user's request to put a quarterly report from their desktop into a folder in Box."}
+{"query_id":"g0077","verdict":"y","reason":"The tool securely saves the current project in DaVinci Resolve, directly fulfilling the user's request to secure their progress before closing the app."}
+{"query_id":"g0078","verdict":"y","reason":"The tool accesses resources across multiple Kubernetes clusters via Open Cluster Management, which matches the user's request to check pod status across different environments."}
+{"query_id":"g0079","verdict":"y","reason":"The tool provides detailed database information for a PostgreSQL instance, which matches the user request to check storage stats."}
+{"query_id":"g0080","verdict":"y","reason":"The tool converts presentation files (PPTX) into text notes in Markdown format, which matches the user's request to turn a presentation file into text notes for a blog post."}
+{"query_id":"g0081","verdict":"y","reason":"The read_messages tool from Discord is appropriate for retrieving recent message history from a specified channel like announcements."}
+{"query_id":"g0082","verdict":"y","reason":"The tool creates an invoice item with an amount and customer, which matches the request to add a charge to an account."}
+{"query_id":"g0083","verdict":"y","reason":"The tool successfully matches the request to create a new task in Google Tasks with the necessary parameters including due date."}
+{"query_id":"g0084","verdict":"y","reason":"The tool directly addresses the user's request by analyzing test history in CircleCI to identify flaky tests."}
+{"query_id":"g0085","verdict":"y","reason":"The tool lists the patterns (rules) of a tool available for a repository on Codacy, matching the user's request for active analysis rules."}
+{"query_id":"g0086","verdict":"y","reason":"The tool retrieves employees of a LinkedIn company, which directly fulfills the user's request to list people working at Microsoft based on their LinkedIn profiles."}
+{"query_id":"g0087","verdict":"y","reason":"The get_history tool in Home Assistant is designed to retrieve past state records for devices like a living room thermostat over a given time range."}
+{"query_id":"g0088","verdict":"y","reason":"The tool retrieves information about the database, which directly matches the user's request for database status."}
+{"query_id":"g0089","verdict":"y","reason":"The switch_page tool in DaVinci Resolve is used to change between different workspace sections like the color grading page."}
+{"query_id":"g0090","verdict":"y","reason":"The search_movies tool can be used to find sci-fi films about time travel released in the 1990s by providing an appropriate query."}
+{"query_id":"g0091","verdict":"y","reason":"The tool box_docgen_template_list_jobs_tool matches the request to show all document generation tasks run using a specific template id."}
+{"query_id":"g0092","verdict":"y","reason":"The tool retrieves values from the Consul key-value store, which matches the user's request to look up a configuration value stored in Consul."}
+{"query_id":"g0093","verdict":"n","reason":"The request asks for a physical office display unit with ID mon-4892, whereas the Datadog tool retrieves a software monitoring alert or check."}
+{"query_id":"g0094","verdict":"y","reason":"The Arize Phoenix tool is designed for analyzing traces and evaluations for LLM applications, which directly matches the user's request."}
+{"query_id":"g0095","verdict":"y","reason":"The tool lists files modified since the last context generation, which directly matches the user's request for files edited since the last time the context was updated."}
+{"query_id":"g0096","verdict":"y","reason":"The searchPlaces tool can successfully find Italian restaurants near downtown Seattle when provided with the appropriate query, location, and radius parameters."}
+{"query_id":"g0097","verdict":"y","reason":"The createSheet tool adds a new sheet tab to a spreadsheet, which directly fulfills the user's request to add a new tab called March."}
+{"query_id":"g0098","verdict":"n","reason":"The user is asking for system labels and categories, whereas the tool specifically retrieves a list of tags."}
+{"query_id":"g0099","verdict":"y","reason":"The tool connects to a managed cluster using a specified ClusterRole, which directly corresponds to connecting to the Kubernetes cluster using the administrator role."}
+{"query_id":"g0100","verdict":"y","reason":"The tool update-one is designed to modify a single document in a MongoDB collection, which directly matches the user's request."}
+{"query_id":"g0101","verdict":"y","reason":"The chat tool relays questions to an AI Chat Provider, which can effectively help with brainstorming marketing ideas and providing feedback on drafts."}
+{"query_id":"g0102","verdict":"y","reason":"The move_file tool can successfully transfer the PDF from the Downloads folder to the Documents directory."}
+{"query_id":"g0103","verdict":"y","reason":"The tool initiates the Box application authorization process, which matches the user's request to log into and connect their Box account."}
+{"query_id":"g0104","verdict":"unsure","reason":"The Milvus query tool can technically filter a vector database, but without knowing if the customer database is stored in Milvus or if the filter expression matches the schema, it is impossible to be certain."}
+{"query_id":"g0105","verdict":"y","reason":"The tool uses microsoft/OmniParser to analyze an image and produce coordinates, which directly fulfills the user's request to find bounding box coordinates of clickable buttons in a screenshot."}
+{"query_id":"g0106","verdict":"y","reason":"The create_directory tool successfully handles the user's request to ensure a folder named project_files is created."}
+{"query_id":"g0107","verdict":"y","reason":"The tool appends rows to the end of a sheet, which matches the user request to drop new customer signups at the bottom of the tracking table."}
+{"query_id":"g0108","verdict":"y","reason":"The tool retrieves a specified number of due cards for review, which matches the user's request for the next flashcards to review today."}
+{"query_id":"g0109","verdict":"n","reason":"The user is asking for feature availability, while the tool is designed to list available saved tools within a specific code execution environment."}
+{"query_id":"g0110","verdict":"y","reason":"The tool is designed to delete multiple records from a collection at once, which directly matches the user's request to wipe out a bunch of old database entries."}
+{"query_id":"g0111","verdict":"y","reason":"The tool generates LLM-optimized text from crawled pages, which matches the user's request to convert documentation pages into a clean text format for large language models."}
+{"query_id":"g0112","verdict":"y","reason":"The tool lists MongoDB Atlas database users, which directly fulfills the user's request to see who has access to the database."}
+{"query_id":"g0113","verdict":"y","reason":"The push_files tool allows committing and uploading multiple files in a single commit to a specified branch on GitHub, matching the user's request."}
+{"query_id":"g0114","verdict":"y","reason":"The user is asking for their current financial balance, and the Fewsats balance tool retrieves the balance of the user's wallet."}
+{"query_id":"g0115","verdict":"y","reason":"The http_put tool is suitable for updating a profile endpoint with new user data using a PUT request."}
+{"query_id":"g0116","verdict":"y","reason":"The tool retrieves a list of schemas, which corresponds to database layouts and tables as requested."}
+{"query_id":"g0117","verdict":"y","reason":"The tool retrieves the details of a specific variable within a given namespace, which directly matches the user's request for a user session variable in the production namespace."}
+{"query_id":"g0118","verdict":"y","reason":"The GridFS tool in MongoDB is specifically designed to handle large binary files and chunks that exceed the standard document size limit."}
+{"query_id":"g0119","verdict":"y","reason":"The tool specifically lists, retrieves configurations, and parameters for Azure Database for PostgreSQL Flexible Server, which directly answers the user's request."}
+{"query_id":"g0120","verdict":"y","reason":"The tool deletes a variable at a specific path and namespace, which matches the user's request to remove a configuration variable at a given path within a namespace."}
+{"query_id":"g0121","verdict":"y","reason":"The tool analyzes a Twitter account and provides stats over a specified number of days, matching the user's request."}
+{"query_id":"g0122","verdict":"n","reason":"The user is asking to view secrets stored in Azure Key Vault, but the tool only manages cryptographic keys, not secrets."}
+{"query_id":"g0123","verdict":"y","reason":"The run_query tool for AWS Athena accepts a SQL query, database name, and row limit, which perfectly matches the request to run a select statement on a specific database."}
+{"query_id":"g0124","verdict":"y","reason":"The tool retrieves personal and team knowledge documents including Slack discussions as requested by the user."}
+{"query_id":"g0125","verdict":"y","reason":"The tool update_table allows changing the name of a table within a specific base, which directly matches the user's request."}
+{"query_id":"g0126","verdict":"y","reason":"The tool retrieves information using the Nansen API, which directly matches the user's request to fetch token flows and wallet label data from Nansen."}
+{"query_id":"g0127","verdict":"y","reason":"The tool is specifically designed to find assets by type such as Prefab, which matches the user's request to pull up prefab files."}
+{"query_id":"g0128","verdict":"y","reason":"The tool retrieves charts as code for a project, which matches the user request to generate configuration scripts for dashboards in a workspace."}
+{"query_id":"g0129","verdict":"y","reason":"The search_dataset tool allows searching for text within a specific dataset split, which directly matches the user's request to find shipping delays in the validation split."}
+{"query_id":"g0130","verdict":"y","reason":"The Redis streams tool explicitly supports sensor data logging and reading with consumer groups, matching the user request."}
+{"query_id":"g0131","verdict":"y","reason":"The Milvus vector search tool correctly performs the similarity search requested for the embeddings collection."}
+{"query_id":"g0132","verdict":"y","reason":"The execute_range_query tool in Prometheus directly supports running a PromQL range query with start time, end time, and step interval as requested."}
+{"query_id":"g0133","verdict":"y","reason":"The tool retrieves a list of LinkedIn user connections and includes a connected_after parameter which can be used to filter for recent contacts from the past month."}
+{"query_id":"g0134","verdict":"y","reason":"The tool 'list_users' lists all users in the system, which directly fulfills the user's request for a roster of everyone registered on the platform."}
+{"query_id":"g0135","verdict":"n","reason":"The request asks for project zones, while the tool lists Kubernetes namespaces which represent a different concept."}
+{"query_id":"g0136","verdict":"y","reason":"The tool reads all configured SSH connections, which directly fulfills the user's request to list saved remote servers for SSH access."}
+{"query_id":"g0137","verdict":"y","reason":"The update_tester_group tool in Bitrise allows modifying both the name and the automatic notification settings for a tester group."}
+{"query_id":"g0138","verdict":"y","reason":"The placid_generate_video tool creates videos using templates and dynamic content, which matches the user's request to create a promotional video with a template and custom text and images."}
+{"query_id":"g0139","verdict":"y","reason":"The tool create_node for Neo4j directly fulfills the request to add a new vertex to the graph database."}
+{"query_id":"g0140","verdict":"y","reason":"The pg_upgrade tool in Heroku directly handles the task of upgrading an existing PostgreSQL database to a newer version."}
+{"query_id":"g0141","verdict":"y","reason":"The tool retrieves detailed user information including employment and contact details from the directory, which matches the user's request."}
+{"query_id":"g0142","verdict":"y","reason":"The tool lists error groups, which corresponds to finding clusters of exceptions as requested."}
+{"query_id":"g0143","verdict":"y","reason":"The tool retrieves XBRL financial data such as quarterly revenue by tag and year from SEC filings, which matches the user's request for US GAAP revenue figures."}
+{"query_id":"g0144","verdict":"y","reason":"The tool retrieves details about workspaces in a specific workspace group, which directly matches the user's request for workspace details by group ID."}
+{"query_id":"g0145","verdict":"y","reason":"The tool retrieves shard information for all indices, which directly answers the user's request for the status of their index shards."}
+{"query_id":"g0146","verdict":"y","reason":"The Redis list tool is well-suited for maintaining a queue of recent actions and keeping track of the last ten steps."}
+{"query_id":"g0147","verdict":"y","reason":"The tg_me tool retrieves the current account information which matches the user's request for their current profile details on Telegram."}
+{"query_id":"g0148","verdict":"y","reason":"The lsp-mcp server tool 'get_info_on_location' retrieves code information at a specific line in a file, which can identify the function being called on line 42."}
+{"query_id":"g0149","verdict":"y","reason":"The tool successfully implements the user's request to advance navigation to seventy percent of the way to the destination using the specified percentage input."}
+{"query_id":"g0150","verdict":"y","reason":"The tool directly enables the creation of liquidity pool positions on the Orca exchange as requested."}
+{"query_id":"g0151","verdict":"y","reason":"The tool retrieves aged payables for a contact, which directly answers what is owed to a specific vendor like Acme Corp."}
+{"query_id":"g0152","verdict":"y","reason":"The Neo4j tool converts natural language to Cypher queries, which can directly find and update the specified customer nodes in the graph database."}
+{"query_id":"g0153","verdict":"y","reason":"The Okta run_onboarding_workflow tool directly addresses the user's request to process a CSV file for onboarding new employees, assigning departments, provisioning software, and sending welcome emails."}
+{"query_id":"g0154","verdict":"y","reason":"The tool retrieves the current Bitrise YML configuration file using the provided app slug, which directly matches the user's request."}
+{"query_id":"g0155","verdict":"y","reason":"The tool retrieves basic organization details and background data, which matches the user's request for company information."}
+{"query_id":"g0156","verdict":"y","reason":"The tool retrieves a profit and loss report, which directly addresses the request for a summary of company earnings and expenses."}
+{"query_id":"g0157","verdict":"y","reason":"The find tool for MongoDB is suitable for running queries to retrieve user accounts created last week."}
+{"query_id":"g0158","verdict":"y","reason":"The change_directory tool directly corresponds to the user's request to move into the project documents folder."}
+{"query_id":"g0159","verdict":"unsure","reason":"The request specifically mentions a community portal and active participants, whereas the Ghost tool retrieves members which may not map directly to the desired community portal context."}
+{"query_id":"g0160","verdict":"y","reason":"The tool deletes a workflow from ServiceNow, which directly matches the user's request to remove an outdated automation workflow."}
+{"query_id":"g0161","verdict":"y","reason":"The tool directly supports searching for GitHub repositories using Exa AI, which matches the user's request to find open-source machine learning projects hosted on GitHub."}
+{"query_id":"g0162","verdict":"y","reason":"The FireCrawl tool is specifically designed to check the status of a batch operation using an ID, which matches the user's request to check a batch scraping job."}
+{"query_id":"g0163","verdict":"y","reason":"The Arize Phoenix tool explicitly provides evaluation capabilities for RAG relevance and answer relevance, directly matching the user's request."}
+{"query_id":"g0164","verdict":"y","reason":"The web search tool can be used to look up real-time information such as reviews and pricing for newly released products."}
+{"query_id":"g0165","verdict":"y","reason":"The codacy_cli_analyze tool directly matches the request to run a local quality check on the codebase using Codacy configuration."}
+{"query_id":"g0166","verdict":"y","reason":"The tool add_group_members correctly corresponds to the user's request to add new people to a ServiceNow team."}
+{"query_id":"g0167","verdict":"y","reason":"The tool retrieves the most recent message with a contact, which directly answers the user's request about the last thing discussed with Sarah."}
+{"query_id":"g0168","verdict":"y","reason":"The validate tool matches the user's request to check if a dataset is accessible and requires an auth token."}
+{"query_id":"g0169","verdict":"y","reason":"The tool edubase_get_user directly matches the user's request to retrieve profile information from EduBase."}
+{"query_id":"g0170","verdict":"y","reason":"The tool explain_db is designed to explain database elements like tables, which directly addresses the user's request to understand what the table contains and how it is structured."}
+{"query_id":"g0171","verdict":"n","reason":"The tool analyzes database query patterns for performance optimizations rather than reviewing user search logs to improve search relevance."}
+{"query_id":"g0172","verdict":"y","reason":"The tool executes JavaScript in the browser console, which directly matches the user's request to run a script to grab h1 tags."}
+{"query_id":"g0173","verdict":"y","reason":"The tool adds a marker to the current timeline, which directly corresponds to dropping a flag in a video project at the current spot."}
+{"query_id":"g0174","verdict":"n","reason":"The user is asking for registered accounts, which refers to user accounts in a system or platform, whereas the Apache Gravitino tool retrieves users in the context of data governance and metadata management."}
+{"query_id":"g0175","verdict":"y","reason":"The list_tables tool correctly handles the user's request to show all tables in their Airtable base."}
+{"query_id":"g0176","verdict":"y","reason":"The Datadog aggregate-logs tool can filter, group, and analyze server logs to identify the most frequent error codes as requested."}
+{"query_id":"g0177","verdict":"y","reason":"The list_conversations tool allows retrieving conversations within a specific date range and filtering by keyword, which matches the user's request for chat sessions mentioning a specific topic over a time period."}
+{"query_id":"g0178","verdict":"y","reason":"The image generation tool can create a picture based on a descriptive text prompt like the one requested."}
+{"query_id":"g0179","verdict":"y","reason":"The GitHub Actions tool for getting workflow usage statistics can be used to determine how many times the deployment pipeline workflow was run."}
+{"query_id":"g0180","verdict":"y","reason":"The tool scan_devices specifically scans for nearby Bluetooth Aranet4 devices, which directly answers the user's request."}
+{"query_id":"g0181","verdict":"y","reason":"The install_component tool for Starwind UI directly addresses the user's request for the terminal command to add a component."}
+{"query_id":"g0182","verdict":"y","reason":"The tool successfully adds a new user with a username and password as requested."}
+{"query_id":"g0183","verdict":"y","reason":"The tool lists all dashboards in a project, which corresponds to the user's request for reporting boards."}
+{"query_id":"g0184","verdict":"y","reason":"The create_relations tool matches the user's request to link characters together in a database."}
+{"query_id":"g0185","verdict":"n","reason":"The request asks for Slack event subscriptions, but the tool is for listing Discord webhooks."}
+{"query_id":"g0186","verdict":"y","reason":"The tool builds a Docker image from a Dockerfile, which matches the user request to compile a container package using a configuration file."}
+{"query_id":"g0187","verdict":"y","reason":"The tool is designed to navigate and manage workspace context, which aligns with checking files in the project workspace."}
+{"query_id":"g0188","verdict":"y","reason":"The Strava tool retrieves the clubs an athlete is a member of, which corresponds to the athletic teams and running groups joined on a profile."}
+{"query_id":"g0189","verdict":"y","reason":"The tool retrieves available regions for professional plans across cloud providers, which directly matches the user's request for geographic zones where professional hosting tiers are available."}
+{"query_id":"g0190","verdict":"y","reason":"The tool successfully matches the request to delete a pending dataset trigger (queued event) for an Airflow DAG using the provided URI."}
+{"query_id":"g0191","verdict":"y","reason":"The Raygun tool retrieves a histogram of performance metrics, which corresponds to the frequency distribution of web page load times requested by the user."}
+{"query_id":"g0192","verdict":"y","reason":"The tool retrieves the details, status, and configuration of a service in a specific Aiven project, which matches the user's request."}
+{"query_id":"g0193","verdict":"y","reason":"The tool analyzes upcoming fixtures and difficulty ratings for Fantasy Premier League players, directly addressing the user's request."}
+{"query_id":"g0194","verdict":"y","reason":"The get-pipe tool in Tinybird retrieves configuration and SQL transformation rules for a specific pipe endpoint by name, matching the user's request."}
+{"query_id":"g0195","verdict":"y","reason":"The tool lists all runs of a specific DAG, which corresponds directly to retrieving past execution instances for a workflow."}
+{"query_id":"g0196","verdict":"y","reason":"The user requested a SELECT query to be run on a database, and the tool is specifically designed to execute SELECT queries and return results."}
+{"query_id":"g0197","verdict":"y","reason":"The tool retrieves the current Fear and Greed Index value and classification, which directly answers the user's request for market sentiment."}
+{"query_id":"g0198","verdict":"y","reason":"The tool is designed to move catalog items between categories in ServiceNow, which directly matches the user's request."}
+{"query_id":"g0199","verdict":"y","reason":"The tool lists banned users in a chat, which directly corresponds to showing people who were blocked from a group chat."}
+{"query_id":"g0200","verdict":"y","reason":"The tool lists consumers associated with a control plane, which directly answers the user's request for clients connected to their control plane."}
+{"query_id":"g0201","verdict":"y","reason":"The tool registers new services in the system, which matches the user request to add an authentication microservice to the registry."}
+{"query_id":"g0202","verdict":"y","reason":"The tool retrieves all facts for a company by CIK, which matches the request to pull the complete set of financial data for the specified CIK."}
+{"query_id":"g0203","verdict":"y","reason":"The get-version tool for Meilisearch retrieves the version information of the currently running instance, which directly answers the user's request."}
+{"query_id":"g0204","verdict":"y","reason":"The tool retrieves detailed route information and an itinerary using a route ID, which directly matches the user's request."}
+{"query_id":"g0205","verdict":"unsure","reason":"The tool requires a specific post URN to retrieve reposts, but the user only vaguely asked about their 'latest post' without providing an identifier."}
+{"query_id":"g0206","verdict":"y","reason":"The tool retrieves mid prices for all coins on Hyperliquid, which directly matches the user's request for mid market prices for every cryptocurrency on the same platform."}
+{"query_id":"g0207","verdict":"y","reason":"The tool creates a rectangle with specified position and size, which matches the request to draw a box with coordinates, width, and height."}
+{"query_id":"g0208","verdict":"y","reason":"The tool successfully retrieves a company's filing history using its CIK number, exactly matching the user's request."}
+{"query_id":"g0209","verdict":"y","reason":"The tool retrieves jobs for a specific workflow run in a repository, which directly matches the user request for tasks that ran during a workflow execution."}
+{"query_id":"g0210","verdict":"y","reason":"The tool's description matches the user's request to list all tables in their Neon database."}
+{"query_id":"g0211","verdict":"y","reason":"The vector search tool is well-suited for retrieving documents such as old notes on a remote work policy from a knowledge base."}
+{"query_id":"g0212","verdict":"y","reason":"The tool retrieves the actual execution plan and runtime statistics for a SQL query, which directly matches the user's request."}
+{"query_id":"g0213","verdict":"y","reason":"The tool correctly performs a mouse click at specified coordinates on a remote macOS machine as requested."}
+{"query_id":"g0214","verdict":"y","reason":"The tool retrieves historical prices for a cryptocurrency, which directly answers the user's request to check Bitcoin's value last year."}
+{"query_id":"g0215","verdict":"unsure","reason":"The request mentions a secret API credential in general, while the tool specifically retrieves a Raygun application by its API key."}
+{"query_id":"g0216","verdict":"y","reason":"The tool list_spreadsheets is designed to list spreadsheets in Google Drive, which directly matches the user request."}
+{"query_id":"g0217","verdict":"y","reason":"The git_list_repositories tool correctly matches the user's request to see all accessible code projects."}
+{"query_id":"g0218","verdict":"y","reason":"The tool creates or updates an annotation with markdown support, which allows for bold text and bullet points as requested."}
+{"query_id":"g0219","verdict":"y","reason":"The tool retrieves the history of executed commands from a command-line interface, which directly satisfies the user's request."}
+{"query_id":"g0220","verdict":"y","reason":"The tool processes a document into chunks and upserts them into a Pinecone vector database, directly fulfilling the user's request."}
+{"query_id":"g0221","verdict":"y","reason":"The tool successfully finds the nearest DevHub location based on geographic coordinates, matching the user's request."}
+{"query_id":"g0222","verdict":"y","reason":"The Godot tool add_node correctly corresponds to the request to insert a new character object with custom properties into a 3D environment scene."}
+{"query_id":"g0223","verdict":"y","reason":"The tool retrieves detailed cryptocurrency information which matches the request for Ethereum background info and stats."}
+{"query_id":"g0224","verdict":"unsure","reason":"The NS Travel Information tool is specific to the Netherlands, but the request does not mention the user's location."}
+{"query_id":"g0225","verdict":"y","reason":"The tool lists all sub-items for given Monday.com items, which directly addresses the user's request to see subtasks under main project tasks."}
+{"query_id":"g0226","verdict":"y","reason":"The chroma_peek_collection tool matches the user's request to view a sample of items stored in a vector database collection."}
+{"query_id":"g0227","verdict":"unsure","reason":"The tool retrieves chats for a specific contact ID, but the request only provides a first name and requires resolving 'Sarah' to an ID and finding a way to filter for recent conversations."}
+{"query_id":"g0228","verdict":"y","reason":"The tool lists teams from Grafana OnCall, which directly fulfills the user request to show configured escalation teams."}
+{"query_id":"g0229","verdict":"y","reason":"The tool lists all projects on the user's Aiven account, which directly fulfills the request to show all active Aiven projects."}
+{"query_id":"g0230","verdict":"unsure","reason":"It is unclear whether the user is referring to a document layout in an eSignatures application or a generic word processor."}
+{"query_id":"g0231","verdict":"y","reason":"The tool retrieves an hourly breakdown of model usage by region and users, which directly matches the user's request for AI model consumption in the us-east-1 region by individual users."}
+{"query_id":"g0232","verdict":"y","reason":"The tool retrieves Bluesky SNS articles, which directly addresses the user's request to check their Bluesky feed for posts."}
+{"query_id":"g0233","verdict":"y","reason":"The tool retrieves detailed information about a specific service in the Consul catalog, which matches the request to show full details and registration info for the payment-api service."}
+{"query_id":"g0234","verdict":"y","reason":"The Prometheus get_targets tool retrieves the list of scrape targets and their statuses, directly matching the request."}
+{"query_id":"g0235","verdict":"y","reason":"The tool allows unpublishing multiple entries and assets in a single operation, which matches the user's request to take down blog posts and images at once."}
+{"query_id":"g0236","verdict":"y","reason":"The get_alias tool retrieves alias information, which corresponds to checking alternative names assigned to an index."}
+{"query_id":"g0237","verdict":"y","reason":"The slack_add_reaction tool correctly matches the request to add an emoji reaction to a specific message."}
+{"query_id":"g0238","verdict":"y","reason":"The tool successfully retrieves the input schema and details for a specific Apify actor as requested by the user."}
+{"query_id":"g0239","verdict":"y","reason":"The Airtable search_records tool can search for specific text like urgent within a customer database table."}
+{"query_id":"g0240","verdict":"y","reason":"The search_repositories tool can be used to find open-source machine learning projects hosted on GitHub by passing an appropriate query."}
+{"query_id":"g0241","verdict":"y","reason":"The youtube-to-markdown tool correctly matches the user request to convert a YouTube video link into text notes."}
+{"query_id":"g0242","verdict":"unsure","reason":"The request asks to search a generic database for records related to Acme Corporation, but the tool is specifically designed for searching entities in a Home Assistant smart home system, which might not be what the user means by database."}
+{"query_id":"g0243","verdict":"y","reason":"The tool retrieves all accessible projects in the organization, which corresponds to the user's request for workspace initiatives they have access to."}
+{"query_id":"g0244","verdict":"y","reason":"The tool gets the current time in a specific timezone, which directly answers the user's request for the time in Tokyo."}
+{"query_id":"g0245","verdict":"y","reason":"The tool extracts content matching regex patterns with surrounding context, which directly fulfills the request to scan a webpage for order numbers and grab the text immediately around them."}
+{"query_id":"g0246","verdict":"y","reason":"The tool retrieves security problems and vulnerability details, which directly matches the user's request for recent vulnerabilities and security issues."}
+{"query_id":"g0247","verdict":"n","reason":"The OpenCTI campaign tool refers to cybersecurity threat intelligence campaigns rather than marketing promotions requested by the user."}
+{"query_id":"g0248","verdict":"y","reason":"The tool retrieves detailed information about a specific endpoint including parameters and responses, which matches the user's request for expected parameters and response format."}
+{"query_id":"g0249","verdict":"n","reason":"The CFBD API provides college football data, whereas the user is asking for NBA basketball analytics."}
+{"query_id":"g0250","verdict":"unsure","reason":"The request mentions a file ID in a general context, but it is unclear if the file belongs to the OpenCTI threat intelligence platform."}
+{"query_id":"g0251","verdict":"y","reason":"The tool allows navigating the knowledge graph using memory URLs with depth and timeframe parameters to explore connections and see recently added files."}
+{"query_id":"g0252","verdict":"y","reason":"The search-users tool in the Descope server correctly retrieves user records from the Descope project as requested."}
+{"query_id":"g0253","verdict":"y","reason":"The tool retrieves an existing Sift investigation by its UUID, which matches the user's request to pull up a Sift case with a specific ID."}
+{"query_id":"g0254","verdict":"y","reason":"The tool retrieves analysis tools settings and available tools for a repository, which directly answers the user's request to check which code quality analyzers are active."}
+{"query_id":"g0255","verdict":"y","reason":"The tool's description and name directly match the user's request to list all available OpenShift projects in the current cluster."}
+{"query_id":"g0256","verdict":"y","reason":"The tool milvus_load_collection directly fulfills the user's request to load their customer_reviews collection into memory."}
+{"query_id":"g0257","verdict":"y","reason":"The tool moves an entire DICOM study, which corresponds to transferring patient scans to a PACS archive."}
+{"query_id":"g0258","verdict":"unsure","reason":"The request asks to log time on a project, but the tool requires a specific task ID or task name, making it unclear if the tool can handle project-level time logging without a task."}
+{"query_id":"g0259","verdict":"y","reason":"The tool retrieves the current model content with numbered items, which matches the user's request for the latest itemized list from the current model."}
+{"query_id":"g0260","verdict":"y","reason":"The tool allows moving a note to a different location, which directly matches the user's request to shift a note into a folder."}
+{"query_id":"g0261","verdict":"unsure","reason":"The request mentions wiping out temperature readings from sensors, but it is ambiguous whether this refers to deleting memory observations or controlling physical IoT sensor hardware."}
+{"query_id":"g0262","verdict":"y","reason":"The tool allows reading file content with specific start and end rows, which directly matches the user's request to view rows 50 to 100."}
+{"query_id":"g0263","verdict":"y","reason":"The tool retrieves field definitions, which correspond to the columns and data types requested for the sales performance table."}
+{"query_id":"g0264","verdict":"n","reason":"The request is about calendar entries in a personal or work scheduler, whereas the Datadog get-events tool is for retrieving infrastructure monitoring events."}
+{"query_id":"g0265","verdict":"y","reason":"The user is asking to retrieve details for a specific ticket, which corresponds directly to viewing complete work item information in Azure DevOps."}
+{"query_id":"g0266","verdict":"y","reason":"The tool retrieves a resource reference link for a specific file based on its resource ID, which matches the user request for a file access link."}
+{"query_id":"g0267","verdict":"y","reason":"The tool creates contacts with duplicate prevention, which directly fulfills the user's request to add a person to the CRM while preventing duplicates."}
+{"query_id":"g0268","verdict":"unsure","reason":"The request asks for info on a summer drop collection, but it is unclear whether the Replicate platform uses collections in that context or if the user is referring to an e-commerce platform."}
+{"query_id":"g0269","verdict":"y","reason":"The tool retrieves updates and comments for a specific item in Monday.com, which directly matches the user's request."}
+{"query_id":"g0270","verdict":"y","reason":"The tool successfully matches the request to add a new user retention finding to the memo resource."}
+{"query_id":"g0271","verdict":"y","reason":"The update_my_profile tool can correctly update profile properties such as a bio."}
+{"query_id":"g0272","verdict":"y","reason":"The tool fetches the most recent image from Gyazo, which directly answers the user's request for the last captured and uploaded picture."}
+{"query_id":"g0273","verdict":"y","reason":"The tool extracts information from SEC filings, which is where quarterly financial reports like Tesla's are published."}
+{"query_id":"g0274","verdict":"y","reason":"The Shopify get-products tool can be used to retrieve all products, which covers the user's request for a list of shoes in stock."}
+{"query_id":"g0275","verdict":"y","reason":"The tool retrieves all Pro subscriptions associated with the account, which matches the user's request for active premium plans."}
+{"query_id":"g0276","verdict":"y","reason":"The tool lists all available storage vaults, which directly fulfills the user request."}
+{"query_id":"g0277","verdict":"y","reason":"The fetch tool retrieves a URL from the internet and extracts its text contents as markdown, directly fulfilling the user's request."}
+{"query_id":"g0278","verdict":"y","reason":"The firecrawl_crawl tool supports crawling website pages up to a specified depth, which matches the user's request."}
+{"query_id":"g0279","verdict":"y","reason":"The get_instance_overrides tool in Figma corresponds to checking custom property values that have been changed on a component instance."}
+{"query_id":"g0280","verdict":"y","reason":"The tool executes AI-powered queries on datasets, which aligns with performing a smart search to find top trends in a sales dataset."}
+{"query_id":"g0281","verdict":"n","reason":"The request refers to a general customer database containing tables, while the tool is specifically designed for Apache IoTDB time-series databases."}
+{"query_id":"g0282","verdict":"y","reason":"The get_object tool retrieves an object from a cloud storage bucket, which corresponds to downloading a file."}
+{"query_id":"g0283","verdict":"y","reason":"The tool directly provides index statistics including the number of records and namespaces, which precisely matches the user request."}
+{"query_id":"g0284","verdict":"y","reason":"The http_options tool is designed to retrieve permitted options for a resource, which directly corresponds to checking allowed HTTP methods for a web endpoint."}
+{"query_id":"g0285","verdict":"y","reason":"The tool accepts connection ID, database, and table parameters to directly open the requested customer orders table."}
+{"query_id":"g0286","verdict":"n","reason":"The user is asking for travel destinations, whereas the Unstructured list_destinations tool is for retrieving data processing destinations related to the Unstructured API."}
+{"query_id":"g0287","verdict":"y","reason":"The tool pushes a built container image to a registry, which matches the user's request to upload a container package to an online hub."}
+{"query_id":"g0288","verdict":"y","reason":"The tool checks the status of the server, which directly answers the user request about whether the system is online and running properly."}
+{"query_id":"g0289","verdict":"y","reason":"The tool retrieves cash flow statements which directly fulfills the user's request for Apple's cash flow breakdown over the last three years."}
+{"query_id":"g0290","verdict":"y","reason":"The tool retrieves the HTML content and date for a blog post by ID, which directly matches the user's request."}
+{"query_id":"g0291","verdict":"y","reason":"The linear_update_issue tool directly supports updating the status and priority properties of a Linear issue as requested."}
+{"query_id":"g0292","verdict":"y","reason":"The tool list_dicom_nodes matches the user's request to show all configured DICOM nodes."}
+{"query_id":"g0293","verdict":"unsure","reason":"The request is too ambiguous because it does not specify which database or service was used to run the query."}
+{"query_id":"g0294","verdict":"y","reason":"The tool allows token swapping on the KIM platform, which directly matches the user's request to exchange cryptocurrency."}
+{"query_id":"g0295","verdict":"y","reason":"The tool retrieves the top champions by mastery points in League of Legends, which directly answers the user's request."}
+{"query_id":"g0296","verdict":"y","reason":"The Postman tool runs a collection and returns test results, which matches the user's request to execute an automated test suite for an API project and see what passed and failed."}
+{"query_id":"g0297","verdict":"y","reason":"The tool retrieves metrics for a specific index using its unique identifier, which matches the user's request for performance statistics and health metrics of their user index."}
+{"query_id":"g0298","verdict":"y","reason":"The tool list_profiles correctly retrieves and lists existing persistent Hyperbrowser profiles as requested."}
+{"query_id":"g0299","verdict":"y","reason":"The tool retrieves income statements which contain net profit data, directly addressing the user request for Microsoft's financial earnings."}
