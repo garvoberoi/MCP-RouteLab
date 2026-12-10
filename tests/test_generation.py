@@ -1,15 +1,24 @@
-import sys
-
-import pytest
-
-from mcp_routelab.errors import MissingDependencyError
 from mcp_routelab.evaluation.generation import (
-    GeminiQueryGenerator,
-    _is_retryable,
+    GeneratedQuery,
+    LlmQueryGenerator,
     build_prompt,
     leaks_tool_name,
 )
 from mcp_routelab.models import ToolRecord
+
+
+class FakeClient:
+    """Returns a fixed reply and records what it was asked."""
+
+    def __init__(self, reply):
+        self.reply = reply
+        self.prompts = []
+        self.schemas = []
+
+    def generate(self, prompt, schema):
+        self.prompts.append(prompt)
+        self.schemas.append(schema)
+        return self.reply
 
 
 def make_tool(name="extract-web-data") -> ToolRecord:
@@ -47,17 +56,9 @@ def test_single_word_names_are_never_leaks():
     assert not leaks_tool_name("read it", make_tool("read"))
 
 
-def test_only_transient_http_codes_are_retryable():
-    class Err(Exception):
-        def __init__(self, code):
-            self.code = code
-
-    assert _is_retryable(Err(503)) and _is_retryable(Err(429))
-    assert not _is_retryable(Err(404))
-    assert not _is_retryable(ValueError("no code"))
-
-
-def test_missing_dependency_gives_a_helpful_error(monkeypatch):
-    monkeypatch.setitem(sys.modules, "google.genai", None)
-    with pytest.raises(MissingDependencyError, match="datagen"):
-        GeminiQueryGenerator(api_key="x", model="m")
+def test_generator_returns_a_stripped_query_and_sends_the_prompt():
+    client = FakeClient(GeneratedQuery(query="  grab the table off this site  "))
+    result = LlmQueryGenerator(client).generate(make_tool(), "casual")
+    assert result == "grab the table off this site"
+    assert "extract-web-data" in client.prompts[0]
+    assert client.schemas == [GeneratedQuery]

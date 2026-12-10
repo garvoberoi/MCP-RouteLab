@@ -9,7 +9,8 @@ from mcp_routelab.config import get_settings
 from mcp_routelab.errors import RoutelabError
 from mcp_routelab.evaluation.builder import build_queries
 from mcp_routelab.evaluation.dataset import read_queries
-from mcp_routelab.evaluation.generation import GeminiQueryGenerator
+from mcp_routelab.evaluation.gemini_client import GeminiJsonClient
+from mcp_routelab.evaluation.generation import LlmQueryGenerator
 from mcp_routelab.evaluation.review import (
     read_review_sheet,
     summarize_review,
@@ -26,10 +27,8 @@ def _build_queries(args: argparse.Namespace) -> None:
 
     tools = load_mcp_tools_dataset(settings.catalog_path)
     targets = sample_targets(tools, n=args.n, per_server_cap=args.per_server_cap, seed=args.seed)
-    generator = GeminiQueryGenerator(
-        settings.google_api_key.get_secret_value(), settings.generator_model
-    )
-    summary = build_queries(targets, generator, args.out)
+    client = GeminiJsonClient(settings.google_api_key.get_secret_value(), settings.generator_model)
+    summary = build_queries(targets, LlmQueryGenerator(client), args.out)
     print(summary)
 
 
