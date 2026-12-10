@@ -8,9 +8,16 @@ from mcp_routelab.catalog.loader import load_mcp_tools_dataset
 from mcp_routelab.config import get_settings
 from mcp_routelab.errors import RoutelabError
 from mcp_routelab.evaluation.builder import build_queries
-from mcp_routelab.evaluation.dataset import read_queries
+from mcp_routelab.evaluation.dataset import read_queries, write_queries
 from mcp_routelab.evaluation.gemini_client import GeminiJsonClient
 from mcp_routelab.evaluation.generation import LlmQueryGenerator
+from mcp_routelab.evaluation.judging import LlmQueryJudge
+from mcp_routelab.evaluation.judgments import (
+    compare_with_sheet,
+    filter_queries,
+    read_judgments,
+    run_judging,
+)
 from mcp_routelab.evaluation.review import (
     read_review_sheet,
     summarize_review,
@@ -45,6 +52,43 @@ def _review_summary(args: argparse.Namespace) -> None:
     print(summarize_review(read_review_sheet(args.sheet)))
 
 
+def _judge_queries(args: argparse.Namespace) -> None:
+    settings = get_settings()
+    if settings.google_api_key is None:
+        raise RoutelabError("Set GOOGLE_API_KEY (in .env or the environment) to run the judge")
+
+    tools = {tool.tool_id: tool for tool in load_mcp_tools_dataset(settings.catalog_path)}
+    model = settings.judge_model or settings.generator_model
+    client = GeminiJsonClient(settings.google_api_key.get_secret_value(), model)
+    print(run_judging(read_queries(args.queries), tools, LlmQueryJudge(client), args.out))
+
+
+def _compare_judge(args: argparse.Namespace) -> None:
+    judgments = read_judgments(args.judgments)
+    queries = {query.query_id: query for query in read_queries(args.queries)}
+    agreement = compare_with_sheet(judgments, read_review_sheet(args.sheet))
+
+    print(f"compared={agreement.compared} agreed={agreement.agreed} ({agreement.rate:.0%})")
+    for (sheet_verdict, judge_verdict), count in sorted(agreement.confusion.items()):
+        print(f"  sheet={sheet_verdict:<7} judge={judge_verdict:<7} {count}")
+    for query_id, sheet_verdict, judge_verdict in agreement.disagreements:
+        query = queries[query_id]
+        print(f"\n{query_id}: sheet={sheet_verdict} judge={judge_verdict}")
+        print(f"  request: {query.query}")
+        print(f"  target:  {query.relevant_tool_ids[0]}")
+        print(f"  judge:   {judgments[query_id].reason}")
+
+
+def _filter_queries(args: argparse.Namespace) -> None:
+    drop = {part.strip() for part in args.drop.split(",") if part.strip()}
+    queries = read_queries(args.queries)
+    kept = filter_queries(queries, read_judgments(args.judgments), drop)
+    write_queries(args.out, kept)
+    print(
+        f"kept {len(kept)} of {len(queries)} queries (dropped: {', '.join(sorted(drop))}) -> {args.out}"
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="routelab", description="Tools for the mcp-routelab gateway and evaluation lab."
@@ -70,6 +114,30 @@ def build_parser() -> argparse.ArgumentParser:
     summary = commands.add_parser("review-summary", help="summarise a hand-labelled review sheet")
     summary.add_argument("--sheet", type=Path, default=Path("data/eval/review_sheet.csv"))
     summary.set_defaults(handler=_review_summary)
+
+    judge = commands.add_parser(
+        "judge-queries", help="have an LLM judge check each question's answer"
+    )
+    judge.add_argument("--queries", type=Path, default=Path("data/eval/queries.jsonl"))
+    judge.add_argument("--out", type=Path, default=Path("data/eval/judgments.jsonl"))
+    judge.set_defaults(handler=_judge_queries)
+
+    compare = commands.add_parser(
+        "compare-judge", help="compare the judge with the hand-labelled sheet"
+    )
+    compare.add_argument("--judgments", type=Path, default=Path("data/eval/judgments.jsonl"))
+    compare.add_argument("--sheet", type=Path, default=Path("data/eval/review_sheet.csv"))
+    compare.add_argument("--queries", type=Path, default=Path("data/eval/queries.jsonl"))
+    compare.set_defaults(handler=_compare_judge)
+
+    keep = commands.add_parser(
+        "filter-queries", help="write a cleaned query file using the judge's verdicts"
+    )
+    keep.add_argument("--queries", type=Path, default=Path("data/eval/queries.jsonl"))
+    keep.add_argument("--judgments", type=Path, default=Path("data/eval/judgments.jsonl"))
+    keep.add_argument("--drop", default="n", help="comma-separated verdicts to remove: n, unsure")
+    keep.add_argument("--out", type=Path, default=Path("data/eval/queries_clean.jsonl"))
+    keep.set_defaults(handler=_filter_queries)
 
     return parser
 

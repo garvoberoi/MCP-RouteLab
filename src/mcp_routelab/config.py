@@ -26,6 +26,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("GOOGLE_API_KEY", "ROUTELAB_GOOGLE_API_KEY"),
     )
     generator_model: str = "gemini-3.5-flash-lite"
+    judge_model: str | None = None
 
 
 @lru_cache
