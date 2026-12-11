@@ -30,6 +30,7 @@ from mcp_routelab.evaluation.runner import (
     write_report,
 )
 from mcp_routelab.evaluation.sampler import sample_targets
+from mcp_routelab.evaluation.stats import format_confidence_report
 from mcp_routelab.evaluation.tokens import format_token_report, token_report
 from mcp_routelab.logging_conf import configure_logging
 from mcp_routelab.retrieval.factory import AVAILABLE, build_retrievers
@@ -108,7 +109,8 @@ def _evaluate(args: argparse.Namespace) -> None:
         for retriever in build_retrievers(args.retrievers, tools, settings)
     ]
     print(format_report(reports))
-
+    print()
+    print(format_confidence_report(reports))
     if args.out:
         metadata = {
             "queries_file": str(args.queries),
