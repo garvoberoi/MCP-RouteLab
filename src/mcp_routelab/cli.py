@@ -23,8 +23,15 @@ from mcp_routelab.evaluation.review import (
     summarize_review,
     write_review_sheet,
 )
+from mcp_routelab.evaluation.runner import (
+    evaluate_retriever,
+    format_report,
+    validate_queries,
+    write_report,
+)
 from mcp_routelab.evaluation.sampler import sample_targets
 from mcp_routelab.logging_conf import configure_logging
+from mcp_routelab.retrieval.factory import AVAILABLE, build_retrievers
 
 
 def _build_queries(args: argparse.Namespace) -> None:
@@ -89,6 +96,30 @@ def _filter_queries(args: argparse.Namespace) -> None:
     )
 
 
+def _evaluate(args: argparse.Namespace) -> None:
+    settings = get_settings()
+    tools = load_mcp_tools_dataset(settings.catalog_path)
+    queries = read_queries(args.queries)
+    validate_queries(queries, {tool.tool_id: tool for tool in tools})
+
+    reports = [
+        evaluate_retriever(retriever, queries, args.depth)
+        for retriever in build_retrievers(args.retrievers, tools, settings)
+    ]
+    print(format_report(reports))
+
+    if args.out:
+        metadata = {
+            "queries_file": str(args.queries),
+            "n_queries": len(queries),
+            "catalog_size": len(tools),
+            "depth": args.depth,
+            "embedding_model": settings.embedding_model,
+        }
+        write_report(args.out, reports, metadata)
+        print(f"\nSaved results to {args.out}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="routelab", description="Tools for the mcp-routelab gateway and evaluation lab."
@@ -138,6 +169,13 @@ def build_parser() -> argparse.ArgumentParser:
     keep.add_argument("--drop", default="n", help="comma-separated verdicts to remove: n, unsure")
     keep.add_argument("--out", type=Path, default=Path("data/eval/queries_clean.jsonl"))
     keep.set_defaults(handler=_filter_queries)
+
+    evaluate = commands.add_parser("evaluate", help="score retrieval strategies on a query set")
+    evaluate.add_argument("--queries", type=Path, default=Path("data/eval/queries_clean.jsonl"))
+    evaluate.add_argument("--retrievers", nargs="+", choices=AVAILABLE, default=list(AVAILABLE))
+    evaluate.add_argument("--depth", type=int, default=20)
+    evaluate.add_argument("--out", type=Path, default=Path("results/benchmark.json"))
+    evaluate.set_defaults(handler=_evaluate)
 
     return parser
 
