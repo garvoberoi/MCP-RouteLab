@@ -30,6 +30,7 @@ from mcp_routelab.evaluation.runner import (
     write_report,
 )
 from mcp_routelab.evaluation.sampler import sample_targets
+from mcp_routelab.evaluation.tokens import format_token_report, token_report
 from mcp_routelab.logging_conf import configure_logging
 from mcp_routelab.retrieval.factory import AVAILABLE, build_retrievers
 
@@ -120,6 +121,11 @@ def _evaluate(args: argparse.Namespace) -> None:
         print(f"\nSaved results to {args.out}")
 
 
+def _token_savings(args: argparse.Namespace) -> None:
+    tools = load_mcp_tools_dataset(get_settings().catalog_path)
+    print(format_token_report(token_report(tools)))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="routelab", description="Tools for the mcp-routelab gateway and evaluation lab."
@@ -176,6 +182,9 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--depth", type=int, default=20)
     evaluate.add_argument("--out", type=Path, default=Path("results/benchmark.json"))
     evaluate.set_defaults(handler=_evaluate)
+
+    savings = commands.add_parser("token-savings", help="estimate the context saved by a shortlist")
+    savings.set_defaults(handler=_token_savings)
 
     return parser
 
