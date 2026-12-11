@@ -18,6 +18,7 @@ from mcp_routelab.evaluation.judgments import (
     read_judgments,
     run_judging,
 )
+from mcp_routelab.evaluation.misses import format_miss, load_ranks, sample_missed
 from mcp_routelab.evaluation.plotting import plot_scaling
 from mcp_routelab.evaluation.review import (
     read_review_sheet,
@@ -53,6 +54,31 @@ def _build_queries(args: argparse.Namespace) -> None:
     client = GeminiJsonClient(settings.google_api_key.get_secret_value(), settings.generator_model)
     summary = build_queries(targets, LlmQueryGenerator(client), args.out)
     print(summary)
+
+
+def _misses(args: argparse.Namespace) -> None:
+    settings = get_settings()
+    tool_list = load_mcp_tools_dataset(settings.catalog_path)
+    tools = {tool.tool_id: tool for tool in tool_list}
+    ranks_by_method = load_ranks(args.results)
+    sample = sample_missed(
+        read_queries(args.queries), ranks_by_method, args.method, args.k, args.n, args.seed
+    )
+    retriever = build_retrievers([args.method], tool_list, settings)[0]
+
+    print(
+        f"{args.method} missed {sample.total_missed} of {sample.total_questions} questions at "
+        f"hit@{args.k}; {sample.missed_by_all} of those were missed by every method."
+    )
+    print(f"Showing {len(sample.sampled)} at random (seed {args.seed}).\n")
+    for position, query in enumerate(sample.sampled, start=1):
+        hits = retriever.search(query.query, 3)
+        print(
+            format_miss(
+                position, len(sample.sampled), query, tools, hits, ranks_by_method, args.method
+            )
+        )
+        print()
 
 
 def _review_sheet(args: argparse.Namespace) -> None:
@@ -239,6 +265,17 @@ def build_parser() -> argparse.ArgumentParser:
     plot.add_argument("--results", type=Path, default=Path("results/scaling.json"))
     plot.add_argument("--out", type=Path, default=Path("docs/scaling.png"))
     plot.set_defaults(handler=_plot_scaling)
+
+    misses = commands.add_parser(
+        "misses", help="show a random sample of the questions a method misses"
+    )
+    misses.add_argument("--method", choices=AVAILABLE, default="dense")
+    misses.add_argument("--k", type=int, default=5)
+    misses.add_argument("--n", type=int, default=10)
+    misses.add_argument("--seed", type=int, default=0)
+    misses.add_argument("--queries", type=Path, default=Path("data/eval/queries_clean.jsonl"))
+    misses.add_argument("--results", type=Path, default=Path("results/benchmark.json"))
+    misses.set_defaults(handler=_misses)
 
     return parser
 
