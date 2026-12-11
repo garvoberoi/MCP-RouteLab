@@ -88,7 +88,7 @@ def format_confidence_report(
         lines.append(f"{name:<16}" + "".join(f"{cell:<28}" for cell in cells))
 
     if len(reports) > 1:
-        lines += ["", "Paired differences (first minus second), same questions"]
+        lines += ["", "Paired differences (A - B, per row label), same questions"]
         lines.append(f"{'pair':<16}" + "".join(f"{m:<40}" for m in metrics))
         for first, second in combinations(ranks, 2):
             cells = [

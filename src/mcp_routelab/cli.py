@@ -30,6 +30,12 @@ from mcp_routelab.evaluation.runner import (
     write_report,
 )
 from mcp_routelab.evaluation.sampler import sample_targets
+from mcp_routelab.evaluation.scaling import (
+    DEFAULT_SIZES,
+    format_scaling,
+    run_scaling,
+    write_scaling,
+)
 from mcp_routelab.evaluation.stats import format_confidence_report
 from mcp_routelab.evaluation.tokens import format_token_report, token_report
 from mcp_routelab.logging_conf import configure_logging
@@ -128,6 +134,32 @@ def _token_savings(args: argparse.Namespace) -> None:
     print(format_token_report(token_report(tools)))
 
 
+def _scale(args: argparse.Namespace) -> None:
+    settings = get_settings()
+    tools = load_mcp_tools_dataset(settings.catalog_path)
+    queries = read_queries(args.queries)
+    validate_queries(queries, {tool.tool_id: tool for tool in tools})
+
+    points = run_scaling(
+        tools,
+        queries,
+        args.sizes,
+        lambda subset: build_retrievers(args.retrievers, subset, settings),
+        depth=args.depth,
+        seed=args.seed,
+    )
+    print(format_scaling(points))
+    if args.out:
+        metadata = {
+            "queries_file": str(args.queries),
+            "n_queries": len(queries),
+            "seed": args.seed,
+            "embedding_model": settings.embedding_model,
+        }
+        write_scaling(args.out, points, metadata)
+        print(f"\nSaved results to {args.out}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="routelab", description="Tools for the mcp-routelab gateway and evaluation lab."
@@ -187,6 +219,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     savings = commands.add_parser("token-savings", help="estimate the context saved by a shortlist")
     savings.set_defaults(handler=_token_savings)
+
+    scale = commands.add_parser("scale", help="measure quality as the catalog grows")
+    scale.add_argument("--queries", type=Path, default=Path("data/eval/queries_clean.jsonl"))
+    scale.add_argument("--sizes", nargs="+", type=int, default=list(DEFAULT_SIZES))
+    scale.add_argument("--retrievers", nargs="+", choices=AVAILABLE, default=list(AVAILABLE))
+    scale.add_argument("--depth", type=int, default=20)
+    scale.add_argument("--seed", type=int, default=0)
+    scale.add_argument("--out", type=Path, default=Path("results/scaling.json"))
+    scale.set_defaults(handler=_scale)
 
     return parser
 
