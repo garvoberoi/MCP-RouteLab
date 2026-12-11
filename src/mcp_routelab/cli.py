@@ -18,6 +18,7 @@ from mcp_routelab.evaluation.judgments import (
     read_judgments,
     run_judging,
 )
+from mcp_routelab.evaluation.plotting import plot_scaling
 from mcp_routelab.evaluation.review import (
     read_review_sheet,
     summarize_review,
@@ -160,6 +161,11 @@ def _scale(args: argparse.Namespace) -> None:
         print(f"\nSaved results to {args.out}")
 
 
+def _plot_scaling(args: argparse.Namespace) -> None:
+    plot_scaling(args.results, args.out)
+    print(f"Saved chart to {args.out}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="routelab", description="Tools for the mcp-routelab gateway and evaluation lab."
@@ -228,6 +234,11 @@ def build_parser() -> argparse.ArgumentParser:
     scale.add_argument("--seed", type=int, default=0)
     scale.add_argument("--out", type=Path, default=Path("results/scaling.json"))
     scale.set_defaults(handler=_scale)
+
+    plot = commands.add_parser("plot-scaling", help="draw the scaling chart from saved results")
+    plot.add_argument("--results", type=Path, default=Path("results/scaling.json"))
+    plot.add_argument("--out", type=Path, default=Path("docs/scaling.png"))
+    plot.set_defaults(handler=_plot_scaling)
 
     return parser
 

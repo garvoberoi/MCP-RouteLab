@@ -19,6 +19,7 @@ dependencies = [
 embeddings = ["sentence-transformers>=6,<7"]
 dev = ["pytest", "ruff"]
 datagen = ["google-genai>=3,<4"]
+plots = ["matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
