@@ -19,3 +19,11 @@ class DatasetError(RoutelabError):
 
 class GenerationError(RoutelabError):
     """The question generator failed to produce a usable result."""
+
+
+class UnknownToolError(RoutelabError):
+    """A call referred to a tool id the gateway does not know."""
+
+
+class GatewayNotReadyError(RoutelabError):
+    """The gateway was used before start() indexed its upstream tools, or no tools were found."""

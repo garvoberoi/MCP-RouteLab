@@ -1,6 +1,6 @@
 """Domain models shared by the catalog, retrieval and gateway layers."""
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -13,6 +13,7 @@ class ToolRecord(BaseModel):
     name: str
     description: str
     parameters: dict[str, str] = Field(default_factory=dict)
+    input_schema: dict[str, Any] | None = None
 
     @property
     def search_text(self) -> str:

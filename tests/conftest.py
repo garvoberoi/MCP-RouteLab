@@ -16,3 +16,8 @@ def sample_tools() -> list[ToolRecord]:
         ToolRecord(tool_id=f"{server}::{name}", server=server, name=name, description=desc)
         for server, name, desc in rows
     ]
+
+
+@pytest.fixture
+def anyio_backend():
+    return "asyncio"
