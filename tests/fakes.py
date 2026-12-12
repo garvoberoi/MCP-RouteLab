@@ -1,5 +1,7 @@
 """Fake upstream servers shared by the gateway tests."""
 
+from contextlib import asynccontextmanager
+
 from mcp_routelab.gateway.core import Gateway
 from mcp_routelab.gateway.upstream import CallResult, UpstreamTool
 from mcp_routelab.retrieval.bm25 import BM25Retriever
@@ -48,3 +50,15 @@ def mail_upstream(**kwargs):
 
 def make_gateway(*upstreams, default_k=5):
     return Gateway(list(upstreams), lambda tools: BM25Retriever(tools), default_k)
+
+
+def fake_opener(*upstreams, default_k=5):
+    """A gateway opener for tests: builds a gateway over fake upstreams and starts it."""
+
+    @asynccontextmanager
+    async def opener():
+        gateway = make_gateway(*upstreams, default_k=default_k)
+        await gateway.start()
+        yield gateway
+
+    return opener

@@ -1,7 +1,7 @@
 """The MCP server: two tools, search_tools and call_tool, in front of a Gateway."""
 
 from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass
 from typing import Annotated, Any
 
@@ -16,6 +16,7 @@ from mcp_routelab.gateway.core import Gateway, ShortlistItem
 
 MAX_K = 20
 NO_MATCH_HINT = "No tools matched. Try different words, or describe the task another way."
+GatewayOpener = Callable[[], AbstractAsyncContextManager[Gateway]]
 
 
 class SearchResponse(BaseModel):
@@ -29,14 +30,13 @@ class AppContext:
     gateway: Gateway
 
 
-def create_server(gateway_factory: Callable[[], Gateway]) -> MCPServer:
-    """Build the MCP server. The gateway is created and started when the server starts."""
+def create_server(gateway_opener: GatewayOpener) -> MCPServer:
+    """Build the MCP server. The gateway is opened when the server starts and closed on shutdown."""
 
     @asynccontextmanager
     async def lifespan(server: MCPServer) -> AsyncIterator[AppContext]:
-        gateway = gateway_factory()
-        await gateway.start()
-        yield AppContext(gateway=gateway)
+        async with gateway_opener() as gateway:
+            yield AppContext(gateway=gateway)
 
     mcp = MCPServer("mcp-routelab", version=__version__, lifespan=lifespan)
 

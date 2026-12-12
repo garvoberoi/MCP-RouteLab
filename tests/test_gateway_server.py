@@ -1,5 +1,5 @@
 import pytest
-from fakes import QUERY, mail_upstream, make_gateway, web_upstream
+from fakes import QUERY, fake_opener, mail_upstream, web_upstream
 from mcp import Client
 
 from mcp_routelab.gateway.server import create_server
@@ -9,7 +9,7 @@ pytestmark = pytest.mark.anyio
 
 @pytest.fixture
 async def client():
-    mcp = create_server(lambda: make_gateway(web_upstream(), mail_upstream(fail_calls=False)))
+    mcp = create_server(fake_opener(web_upstream(), mail_upstream()))
     async with Client(mcp, raise_exceptions=True) as connected:
         yield connected
 
@@ -54,7 +54,7 @@ async def test_unknown_tool_id_is_an_error_the_model_can_read(client):
 
 
 async def test_upstream_failure_is_an_error_result_not_a_crash():
-    mcp = create_server(lambda: make_gateway(mail_upstream(fail_calls=True)))
+    mcp = create_server(fake_opener(mail_upstream(fail_calls=True)))
     async with Client(mcp, raise_exceptions=True) as connected:
         result = await connected.call_tool("call_tool", {"tool_id": "mail::send-email"})
     assert result.is_error
