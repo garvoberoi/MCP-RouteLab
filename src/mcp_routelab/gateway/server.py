@@ -49,9 +49,10 @@ def create_server(gateway_opener: GatewayOpener) -> MCPServer:
     ) -> SearchResponse:
         """Find tools for a task.
 
-        Describe what you want to do in plain language. Returns the best-matching tools from
-        every connected server, each with a tool_id, a description and an input schema.
-        Run one with call_tool.
+        Describe what you want to do in plain language. Returns the nearest-matching tools from
+        every connected server, each with a tool_id, a description and an input schema. The
+        results are only the closest matches and may not fit the task, so read each description
+        before running one with call_tool.
         """
         gateway = ctx.request_context.lifespan_context.gateway
         tools = gateway.search(query, k)
