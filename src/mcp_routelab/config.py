@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     )
     generator_model: str = "gemini-3.5-flash-lite"
     judge_model: str | None = None
+    upstreams_file: Path = Path("routelab.json")
+    retriever: Literal["bm25", "dense", "hybrid"] = "dense"
 
 
 @lru_cache

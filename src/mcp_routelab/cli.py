@@ -40,6 +40,9 @@ from mcp_routelab.evaluation.scaling import (
 )
 from mcp_routelab.evaluation.stats import format_confidence_report
 from mcp_routelab.evaluation.tokens import format_token_report, token_report
+from mcp_routelab.gateway.config_file import load_upstream_specs
+from mcp_routelab.gateway.server import create_server
+from mcp_routelab.gateway.stdio import open_gateway
 from mcp_routelab.logging_conf import configure_logging
 from mcp_routelab.retrieval.factory import AVAILABLE, build_retrievers
 
@@ -54,6 +57,20 @@ def _build_queries(args: argparse.Namespace) -> None:
     client = GeminiJsonClient(settings.google_api_key.get_secret_value(), settings.generator_model)
     summary = build_queries(targets, LlmQueryGenerator(client), args.out)
     print(summary)
+
+
+def _serve(args: argparse.Namespace) -> None:
+    # No print() here: on stdio, stdout carries the protocol. Logs go to stderr.
+    settings = get_settings()
+    specs = load_upstream_specs(args.config or settings.upstreams_file)
+
+    def retriever_factory(tools):
+        return build_retrievers([settings.retriever], tools, settings)[0]
+
+    def opener():
+        return open_gateway(specs, retriever_factory, settings.default_top_k)
+
+    create_server(opener).run()
 
 
 def _misses(args: argparse.Namespace) -> None:
@@ -277,6 +294,9 @@ def build_parser() -> argparse.ArgumentParser:
     misses.add_argument("--results", type=Path, default=Path("results/benchmark.json"))
     misses.set_defaults(handler=_misses)
 
+    serve = commands.add_parser("serve", help="run the gateway as an MCP server over stdio")
+    serve.add_argument("--config", type=Path, default=None, help="upstream servers file")
+    serve.set_defaults(handler=_serve)
     return parser
 
 

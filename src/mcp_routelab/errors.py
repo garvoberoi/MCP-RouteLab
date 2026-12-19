@@ -27,3 +27,7 @@ class UnknownToolError(RoutelabError):
 
 class GatewayNotReadyError(RoutelabError):
     """The gateway was used before start() indexed its upstream tools, or no tools were found."""
+
+
+class ConfigError(RoutelabError):
+    """A configuration file is missing or invalid."""

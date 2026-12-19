@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "demo": {
+      "command": "python",
+      "args": ["tests/upstream_server.py"]
+    }
+  }
+}
